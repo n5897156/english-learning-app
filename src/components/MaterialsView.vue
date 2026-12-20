@@ -1964,6 +1964,36 @@ const showPasteImport = ref(false)
 const pasteJson = ref('')
 
 const jingtingLoading = ref(false)
+const JINGTING_BASE = import.meta.env.BASE_URL || '/'
+async function pullJingting() {
+  const res = await fetch(`${JINGTING_BASE}jingting/index.json?t=${Date.now()}`)
+  if (!res.ok) throw new Error('无法获取精听素材清单')
+  const index = await res.json()
+  const existing = JSON.parse(localStorage.getItem('materials') || '[]')
+  const titles = new Set(existing.map(m => m.title))
+  const updates = (index.items || []).filter(it => !titles.has(it.title))
+  if (updates.length === 0) return { added: 0 }
+  let added = 0
+  for (const it of updates) {
+    try {
+      const r = await fetch(`${JINGTING_BASE}jingting/${it.file}?t=${Date.now()}`)
+      if (!r.ok) continue
+      const mat = await r.json()
+      existing.push({
+        id: Date.now() + Math.random() * 1000,
+        title: mat.title,
+        content: mat.content,
+        category: mat.category || '精听',
+        audioUrl: mat.audioUrl || '',
+        createdAt: mat.createdAt || new Date().toISOString()
+      })
+      added++
+    } catch { /* 单条失败不阻塞其余 */ }
+  }
+  localStorage.setItem('materials', JSON.stringify(existing))
+  return { added }
+}
+
 async function pullJingtingMaterials() {
   jingtingLoading.value = true
   try {
