@@ -1,0 +1,71 @@
+{
+ "version": 1,
+ "updated": "2026-12-20",
+ "items": [
+  {
+   "file": "nasa-artemis.json",
+   "title": "精听-NASA四名宇航员登月",
+   "sentences": 4
+  },
+  {
+   "file": "artemis-return.json",
+   "title": "精听-阿尔忒弥斯2号成功返航",
+   "sentences": 3
+  },
+  {
+   "file": "ajie-legacy.json",
+   "title": "精听-阿杰：我们的遗产（Artemis演讲）",
+   "sentences": 8
+  },
+  {
+   "file": "mideast-conflict.json",
+   "title": "精听-中东战事持续升级",
+   "sentences": 2
+  },
+  {
+   "file": "aircanada-ntsb.json",
+   "title": "精听-加航撞消防车调查",
+   "sentences": 2
+  },
+  {
+   "file": "hormuz-blockade.json",
+   "title": "精听-美国封锁霍尔木兹",
+   "sentences": 3
+  },
+  {
+   "file": "bc-flooding.json",
+   "title": "精听-温哥华地区洪水",
+   "sentences": 2
+  },
+  {
+   "file": "pope-trump.json",
+   "title": "精听-特朗普批评教皇",
+   "sentences": 3
+  },
+  {
+   "file": "iran-talks.json",
+   "title": "精听-特朗普警告伊朗谈判",
+   "sentences": 3
+  },
+  {
+   "file": "oil-prices.json",
+   "title": "精听-油价上涨因海峡受阻",
+   "sentences": 3
+  },
+  {
+   "file": "fiery-mood.json",
+   "title": "精听-特朗普再发威胁（逐句精听）",
+   "sentences": 2
+  },
+  {
+   "file": "toronto-fire.json",
+   "title": "精听-多伦多市中心疑似爆炸",
+   "sentences": 2
+  },
+  {
+   "file": "hormuz-control.json",
+   "title": "精听-伊朗恢复海峡管控",
+   "sentences": 3
+  }
+ ]
+}

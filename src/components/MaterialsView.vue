@@ -10,6 +10,9 @@
       <button class="btn-secondary" @click="showPasteImport = true">
         {{ iconStyle === 'cute' ? '📋' : '📋' }} 粘贴导入
       </button>
+      <button class="btn-secondary" @click="pullJingtingMaterials" :disabled="jingtingLoading">
+        🎧 {{ jingtingLoading ? '同步中…' : '精听推送' }}
+      </button>
       <input
         type="file"
         accept=".json"
@@ -102,6 +105,10 @@
           </div>
         </div>
         
+        <div v-if="selectedMaterial?.audioUrl" class="jingting-audio" style="margin: 12px 0;">
+          <audio controls :src="selectedMaterial.audioUrl" preload="none" style="width: 100%;"></audio>
+        </div>
+
         <div class="material-full-content">
           {{ selectedMaterial?.content }}
         </div>
@@ -1955,6 +1962,24 @@ const fileInputRef = ref(null)
 // 粘贴导入
 const showPasteImport = ref(false)
 const pasteJson = ref('')
+
+const jingtingLoading = ref(false)
+async function pullJingtingMaterials() {
+  jingtingLoading.value = true
+  try {
+    const { added } = await pullJingting()
+    if (added > 0) {
+      emit('update')
+      alert(`已推送 ${added} 篇精听素材到资料列表，点「句子训练」即可精听练习`)
+    } else {
+      alert('精听素材已全部同步，暂无新增')
+    }
+  } catch (e) {
+    alert('精听推送失败：' + e.message + '\n请确认网络可访问本站点后重试')
+  } finally {
+    jingtingLoading.value = false
+  }
+}
 
 function importFromPaste() {
   try {
